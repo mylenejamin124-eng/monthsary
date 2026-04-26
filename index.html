@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Monthsary 💛</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #fff9c4, #fff176);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .container {
+      background: #fffde7;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      max-width: 400px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h1 { color: #fbc02d; }
+    p { color: #666; }
+
+    button {
+      background: #fdd835;
+      color: #333;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+
+    button:hover { background: #fbc02d; }
+
+    .message {
+      margin-top: 20px;
+      padding: 15px;
+      background: #fff9c4;
+      border-radius: 10px;
+      display: none;
+      animation: pop 0.5s ease;
+    }
+
+    img {
+      margin-top: 20px;
+      width: 100%;
+      border-radius: 15px;
+    }
+
+    .hidden-link {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #aaa;
+      cursor: pointer;
+    }
+
+    .hidden-link:hover { color: #fbc02d; }
+
+    .letter-page {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .letter-box {
+      background: #fffde7;
+      padding: 25px;
+      border-radius: 20px;
+      max-width: 500px;
+      text-align: left;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .close-btn {
+      float: right;
+      cursor: pointer;
+      color: #fbc02d;
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Happy Monthsary, My Love 💛</h1>
+    <p>Every moment with you is special. Thank you for being part of my life.</p>
+
+    <button onclick="showMessage()">Click for a Surprise 💌</button>
+
+    <div class="message" id="messageBox"></div>
+
+    <div class="hidden-link" onclick="askPassword()">psst... click me 💌</div>
+
+    <p style="margin-top:15px; font-size:12px; color:#888;">Made with love 💛</p>
+  </div>
+
+  <!-- Hidden Love Letter -->
+  <div class="letter-page" id="letterPage">
+    <div class="letter-box">
+      <div class="close-btn" onclick="closeLetter()">✖</div>
+      <h2>My Love 💛</h2>
+      <p>
+        Hi baby, Happy Monthsary
+        I just want you to know how much you mean to me. Every day with you feels like a blessing I never want to take for granted.
+        Thank you for loving me, for understanding me, and for staying with me through everything. You make my world brighter just by being in it.
+        I may not always say it perfectly, but I love you more than words can explain. And I promise to keep choosing you every single day. 💛
+        Happy Monthsary, my love. 
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const messages = [
+      "You make my world brighter every day 💛",
+      "I’m so lucky to have you 🌼",
+      "You’re my sunshine 💛",
+      "Happy Monthsary, baby! "
+    ];
+
+    const correctPassword = "0227";
+
+    function showMessage() {
+      const box = document.getElementById("messageBox");
+      const random = messages[Math.floor(Math.random() * messages.length)];
+      box.innerText = random;
+      box.style.display = "block";
+    }
+
+    function askPassword() {
+      const input = prompt("Enter our special date 💛 (MMDD format)");
+
+      if (input === correctPassword) {
+        openLetter();
+      } else if (input !== null) {
+        alert("Wrong date 😢 try again!");
+      }
+    }
+
+    function openLetter() {
+      document.getElementById("letterPage").style.display = "flex";
+    }
+
+    function closeLetter() {
+      document.getElementById("letterPage").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
